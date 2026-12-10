@@ -2,13 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nile Business Manager</title>
+<title>Nile Business Manager V3</title>
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--panel2:#f8fafc;--text:#172638;--muted:#718096;--line:#e4e9ef;--navy:#14283f;--gold:#c5a56a;--green:#247b63;--red:#c84c4c;--shadow:0 8px 28px #14283f0d}
 [data-theme="dark"]{--bg:#101923;--panel:#182432;--panel2:#202e3d;--text:#edf2f7;--muted:#a1afbd;--line:#304152;--navy:#0d1926;--gold:#d2b477;--green:#55b99a;--red:#ef7777;--shadow:0 8px 28px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{display:flex;min-height:100vh}.sidebar{width:255px;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:20px}
+.app{display:flex;min-height:100vh}.sidebar{width:255px;flex:0 0 255px;transition:width .22s ease,flex-basis .22s ease,padding .22s ease;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 20px;border-bottom:1px solid #ffffff22}.logo{width:42px;height:42px;border:1px solid var(--gold);color:var(--gold);border-radius:12px;display:grid;place-items:center;font-size:22px}.brand b{display:block;letter-spacing:.5px;font-size:14px}.brand small{color:#b8c4cf;font-size:10px;letter-spacing:1.2px}
 .nav{display:grid;gap:6px}.nav button{background:transparent;border:0;color:#d5dde5;text-align:right;padding:12px 14px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav .ico{width:22px;text-align:center;color:var(--gold)}
 .side-note{margin-top:auto;color:#aebbc7;font-size:11px;line-height:1.8;padding:12px;border-top:1px solid #ffffff22}
@@ -17,65 +17,250 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.panel h3{margin:0;font-size:16px}.empty{padding:34px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;line-height:1.9}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.page-head h1{font-size:23px;margin:0 0 6px}.page-head p{margin:0;color:var(--muted);font-size:13px}
 .btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:9px;font-size:13px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#14283f;font-weight:700}.btn.danger{color:var(--red);border-color:#c84c4c55}.btn:hover{filter:brightness(.97)}.btn.small{padding:6px 9px;font-size:12px}
-.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.search{flex:1;min-width:180px}.field{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 11px;border-radius:9px;outline:none}.field:focus{border-color:var(--gold)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{color:var(--muted);font-weight:600;background:var(--panel2)}td.actions{white-space:nowrap}.actions button{margin-left:5px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.excel-date-tabs{display:flex;gap:7px;align-items:center;overflow-x:auto;padding:3px 2px 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.excel-date-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 16px;border-radius:9px 9px 4px 4px;font-size:13px;white-space:nowrap}.excel-date-tab.active{background:var(--gold);border-color:var(--gold);color:#14283f;font-weight:700}.excel-date-tab .tab-count{opacity:.75;font-size:11px;margin-right:5px}.search{flex:1;min-width:180px}.field{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 11px;border-radius:9px;outline:none}.field:focus{border-color:var(--gold)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1250px;table-layout:auto}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px;vertical-align:middle;line-height:1.55}th{color:var(--muted);font-weight:600;background:var(--panel2);white-space:normal}td{white-space:pre-line;overflow-wrap:normal;word-break:normal;min-width:64px}td.actions{white-space:nowrap;min-width:115px}.actions button{margin-left:5px}
 .modal-back{position:fixed;inset:0;background:#08111dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-back.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:16px;padding:22px;box-shadow:0 20px 70px #0005}.modal h3{margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-item{display:grid;gap:6px}.form-item.full{grid-column:1/-1}.form-item label{font-size:12px;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:20px}
 .notice{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.8}
-.toast{position:fixed;bottom:22px;left:22px;background:#14283f;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:30}.toast.show{opacity:1;transform:none}
+.import-preview{margin:0 0 16px}.import-preview table{min-width:900px}.import-preview .preview-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toast{position:fixed;bottom:22px;left:22px;background:#14283f;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:30}.toast.show{opacity:1;transform:none}
 .mobile-menu{display:none}
+/* Collapsible navigation */
+.app.sidebar-collapsed .sidebar{width:72px;flex-basis:72px;padding:20px 9px;gap:18px}
+.app.sidebar-collapsed .brand{justify-content:center;padding:5px 0 18px}
+.app.sidebar-collapsed .brand>div:last-child,.app.sidebar-collapsed .side-note{display:none}
+.app.sidebar-collapsed .nav button{justify-content:center;padding:13px 8px;font-size:0;gap:0}
+.app.sidebar-collapsed .nav .ico{font-size:19px;width:auto}
+.app.sidebar-collapsed .nav button::after{content:attr(data-label);position:absolute;right:78px;background:var(--navy);color:#fff;padding:6px 9px;border-radius:6px;font-size:11px;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .15s}
+.app.sidebar-collapsed .nav button:hover::after{opacity:1}
+#sidebarToggle{min-width:40px;padding:8px 11px;font-size:18px}
 @media(max-width:900px){.sidebar{width:215px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
-@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;gap:10px}.brand{padding:4px 6px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.topbar{height:60px;padding:0 15px}.content{padding:16px}.welcome{padding:20px}.welcome h1{font-size:20px}.welcome .river{display:none}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:21px}.page-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}}
-</style></head>
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;flex-basis:auto;padding:12px;gap:10px}.app.sidebar-collapsed .sidebar{display:none}.brand{padding:4px 6px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.topbar{height:60px;padding:0 15px}.content{padding:16px}.welcome{padding:20px}.welcome h1{font-size:20px}.welcome .river{display:none}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:21px}.page-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.form-item.full{grid-column:auto}}
+</style><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><div class="logo">♧</div><div><b>NILE BUSINESS MANAGER</b><small>TOURISM • OPERATIONS • FINANCE</small></div></div>
  <nav class="nav" id="nav">
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
-  <button data-page="tourists"><span class="ico">♙</span>السياح والعملاء</button>
-  <button data-page="boats"><span class="ico">▱</span>المراكب والدهبيات</button>
-  <button data-page="trips"><span class="ico">◷</span>الرحلات</button>
-  <button data-page="guides"><span class="ico">♧</span>المرشدون</button>
-  <button data-page="finance"><span class="ico">¤</span>الحسابات والمبالغ</button>
-  <button data-page="reports"><span class="ico">▤</span>التقارير</button>
+  <button class="active" data-page="dashboard" data-label="الرئيسية"><span class="ico">⌂</span>الرئيسية</button>
+  <button data-page="files" data-label="الملفات السياحية"><span class="ico">▣</span>الملفات السياحية</button><button data-page="daily" data-label="التشغيل اليومي"><span class="ico">▦</span>التشغيل اليومي</button>
+  <button data-page="boats" data-label="المراكب والدهبيات"><span class="ico">▱</span>المراكب والدهبيات</button>
+  <button data-page="trips" data-label="الرحلات"><span class="ico">◷</span>الرحلات</button>
+  <button data-page="guides" data-label="المرشدون"><span class="ico">♧</span>المرشدون</button>
+  <button data-page="finance" data-label="الحسابات والمبالغ"><span class="ico">¤</span>الحسابات والمبالغ</button>
+  <button data-page="reports" data-label="التقارير"><span class="ico">▤</span>التقارير</button>
  </nav>
- <div class="side-note">نظام لإدارة أعمال السياحة والرحلات النيلية والدهبيات والحسابات في مكان واحد.<br>البيانات محفوظة محليًا على هذا الجهاز.</div>
+
 </aside>
 <main class="main">
- <header class="topbar"><h2 id="topTitle">لوحة التحكم</h2><div class="top-actions"><button class="btn" id="themeBtn">☾ الوضع الداكن</button><button class="btn" id="langBtn">EN</button></div></header>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn" id="sidebarToggle" title="إغلاق القائمة الجانبية" aria-label="إغلاق القائمة الجانبية">‹</button><h2 id="topTitle">لوحة التحكم</h2></div><div class="top-actions"><button class="btn" id="themeBtn">☾ الوضع الداكن</button><button class="btn" id="langBtn">EN</button></div></header>
  <section class="content" id="view"></section>
 </main></div>
 <div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle">إضافة سجل</h3><form id="recordForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" id="cancelBtn">إلغاء</button></div></form></div></div>
-<div class="toast" id="toast"></div>
+<input id="excelInput" type="file" accept=".xlsx,.xls,.xlsm" hidden><div id="importPreview"></div><div class="toast" id="toast"></div>
 <script>
 const DBKEY='nileBusinessManager_v2';
-const emptyDB={tourists:[],boats:[],trips:[],guides:[],finance:[]};
-let db=loadDB(),page='dashboard',editing=null,lang='ar',theme=localStorage.getItem('nbm_theme')||'light';
-function loadDB(){try{return {...emptyDB,...JSON.parse(localStorage.getItem(DBKEY)||'{}')}}catch(e){return structuredClone(emptyDB)}}
+const emptyDB={files:[],daily:[],boats:[],trips:[],guides:[],finance:[]};
+let db=loadDB(),page='dashboard',editing=null,lang='ar',pendingImport=null,theme=localStorage.getItem('nbm_theme')||'light';
+function loadDB(){try{let old=JSON.parse(localStorage.getItem(DBKEY)||'{}');let data={...emptyDB,...old};if(!data.files.length&&old.tourists?.length)data.files=old.tourists.map(t=>({...t,code:t.code||'',count:t.count||1,language:t.language||'عربي'}));return data}catch(e){return JSON.parse(JSON.stringify(emptyDB))}}
 function save(){localStorage.setItem(DBKEY,JSON.stringify(db));render()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const meta={
- tourists:{title:'السياح والعملاء',singular:'سائح / عميل',fields:[['name','الاسم','text',true],['nationality','الجنسية','text'],['phone','رقم الهاتف','tel'],['email','البريد الإلكتروني','email'],['notes','ملاحظات','textarea']]},
+ files:{title:'الملفات السياحية',singular:'ملف سياحي',fields:[
+ ['code','رقم الملف','text',true],
+ ['name','اسم العميل','text',true],
+ ['language','اللغة','text'],
+ ['count','العدد','number',true],
+ ['services','الخدمات','textarea'],
+ ['category','الفئة','text'],
+ ['time','الموعد','text'],
+ ['operation','بيان التشغيل','textarea'],
+ ['company','الشركة','text'],
+ ['driver','السائق','text'],
+ ['guide','المرشد','text'],
+ ['representative','المندوب','text'],
+ ['accommodation','الإقامة','text'],
+ ['guideAccommodation','إقامة المرشد','text'],
+ ['sheetDate','تاريخ الشيت / التشغيل','date',true],
+ ['members','أسماء باقي أفراد المجموعة','textarea'],
+ ['notes','ملاحظات إضافية','textarea']
+]},
  boats:{title:'المراكب والدهبيات',singular:'مركب / دهبية',fields:[['name','اسم المركب','text',true],['type','النوع','select',['مركب سياحي','دهبية','لنش','أخرى']],['capacity','السعة','number'],['status','الحالة','select',['متاح','في رحلة','صيانة']],['notes','ملاحظات','textarea']]},
  trips:{title:'الرحلات',singular:'رحلة',fields:[['name','اسم الرحلة','text',true],['date','التاريخ','date',true],['boatId','المركب','boat'],['tourist','اسم العميل / المجموعة','text'],['people','عدد السياح','number'],['status','الحالة','select',['مخططة','مؤكدة','جارية','مكتملة','ملغاة']],['notes','ملاحظات','textarea']]},
  guides:{title:'المرشدون',singular:'مرشد',fields:[['name','اسم المرشد','text',true],['phone','رقم الهاتف','tel'],['feeType','طريقة الأجر','select',['لكل رحلة','يومي','نسبة','اتفاق يدوي']],['notes','ملاحظات','textarea']]},
  finance:{title:'الحسابات والمبالغ',singular:'حركة مالية',fields:[['label','البيان','text',true],['kind','نوع الحركة','select',['إيراد','مصروف','دفعة','مستحق']],['amount','المبلغ','number',true],['currency','العملة','select',['EGP','USD','EUR','GBP']],['date','التاريخ','date',true],['related','مرتبط بـ','text'],['notes','ملاحظات','textarea']]}
 };
-const titles={dashboard:'لوحة التحكم',tourists:'السياح والعملاء',boats:'المراكب والدهبيات',trips:'الرحلات',guides:'المرشدون',finance:'الحسابات والمبالغ',reports:'التقارير'};
+const titles={dashboard:'لوحة التحكم',files:'الملفات السياحية',daily:'التشغيل اليومي',boats:'المراكب والدهبيات',trips:'الرحلات',guides:'المرشدون',finance:'الحسابات والمبالغ',reports:'التقارير'};
 function fmt(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
-function render(){document.documentElement.dataset.theme=theme;document.getElementById('themeBtn').textContent=theme==='dark'?'☀ الوضع الفاتح':'☾ الوضع الداكن';document.getElementById('topTitle').textContent=titles[page];document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let v=document.getElementById('view');if(page==='dashboard')v.innerHTML=dashboard();else if(page==='reports')v.innerHTML=reports();else v.innerHTML=tablePage(page);bindPage()}
+function render(){document.documentElement.dataset.theme=theme;document.getElementById('themeBtn').textContent=theme==='dark'?'☀ الوضع الفاتح':'☾ الوضع الداكن';document.getElementById('topTitle').textContent=titles[page];document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let v=document.getElementById('view');if(page==='dashboard')v.innerHTML=dashboard();else if(page==='reports')v.innerHTML=reports();else if(page==='daily')v.innerHTML=dailyPage();else if(page==='files')v.innerHTML=filesPage();else v.innerHTML=tablePage(page);bindPage()}
 function dashboard(){let sum=db.finance.filter(x=>x.kind==='إيراد').reduce((a,x)=>a+Number(x.amount||0),0),cost=db.finance.filter(x=>x.kind==='مصروف').reduce((a,x)=>a+Number(x.amount||0),0);return `
 <div class="welcome"><div><h1>كل أعمالك السياحية في مكان واحد</h1><p>إدارة السياح والعملاء، المراكب والدهبيات، الرحلات، المرشدين،<br>والمقبوضات والمصروفات من لوحة تحكم واحدة.</p></div><div class="river">𓂀</div></div>
 <div class="stats">
-${stat('السياح والعملاء',db.tourists.length,'♙')}${stat('المراكب والدهبيات',db.boats.length,'▱')}${stat('الرحلات المسجلة',db.trips.length,'◷')}${stat('المرشدون',db.guides.length,'♧')}
+${stat('الملفات السياحية',db.files.length,'▣')}${stat('المراكب والدهبيات',db.boats.length,'▱')}${stat('الرحلات المسجلة',db.trips.length,'◷')}${stat('المرشدون',db.guides.length,'♧')}
 </div><div class="grid2"><div class="panel"><div class="panel-head"><h3>ملخص الحسابات</h3><button class="btn small" data-go="finance">فتح الحسابات</button></div><div class="stats" style="grid-template-columns:repeat(2,1fr);margin:0">${stat('إجمالي الإيرادات',fmt(sum)+' EGP','↗')}${stat('إجمالي المصروفات',fmt(cost)+' EGP','↘')}</div><p class="muted" style="font-size:11px;margin:12px 0 0">الأرقام محسوبة من الحركات التي تقوم بإضافتها فقط، ولا توجد بيانات تجريبية.</p></div>
-<div class="panel"><div class="panel-head"><h3>ابدأ من هنا</h3></div><div style="display:grid;gap:9px"><button class="btn" data-go="tourists">＋ إضافة سائح أو عميل</button><button class="btn" data-go="boats">＋ إضافة مركب أو دهبية</button><button class="btn" data-go="trips">＋ تسجيل رحلة</button><button class="btn" data-go="finance">＋ تسجيل مبلغ أو حركة مالية</button></div></div></div>
-<div class="notice" style="margin-top:18px">zedanamr95@gmail.com</div>`}
+<div class="panel"><div class="panel-head"><h3>ابدأ من هنا</h3></div><div style="display:grid;gap:9px"><button class="btn" data-go="files">＋ إضافة ملف سياحي</button><button class="btn" data-go="daily">＋ إضافة خدمة للتشغيل اليومي</button><button class="btn" data-go="boats">＋ إضافة مركب أو دهبية</button><button class="btn" data-go="trips">＋ تسجيل رحلة</button><button class="btn" data-go="finance">＋ تسجيل مبلغ أو حركة مالية</button></div></div></div>
+`}
 function stat(label,val,ico){return `<div class="stat"><div class="stat-top"><span>${label}</span><span>${ico}</span></div><div class="num">${val}</div><div class="sub">السجلات الحالية</div></div>`}
-function tablePage(key){let m=meta[key],rows=db[key]||[];return `<div class="page-head"><div><h1>${m.title}</h1><p>إضافة وتعديل ومراجعة السجلات — يمكنك حذف أي سجل عند الحاجة.</p></div><button class="btn primary" id="addBtn">＋ إضافة ${m.singular}</button></div>
-<div class="panel"><div class="toolbar"><input class="field search" id="search" placeholder="ابحث في السجلات..."><span class="muted" style="font-size:12px">عدد السجلات: ${rows.length}</span></div><div class="table-wrap" id="tableArea">${rows.length?buildTable(key,rows):`<div class="empty"><div style="font-size:28px;margin-bottom:8px">⌁</div>لا توجد سجلات حتى الآن<br><span style="font-size:12px">ابدأ بإضافة أول ${m.singular} — لن تظهر بيانات تجريبية.</span></div>`}</div></div>`}
-function buildTable(key,rows){let cols={tourists:[['name','الاسم'],['nationality','الجنسية'],['phone','الهاتف'],['email','البريد']],boats:[['name','اسم المركب'],['type','النوع'],['capacity','السعة'],['status','الحالة']],trips:[['name','الرحلة'],['date','التاريخ'],['boatName','المركب'],['tourist','العميل / المجموعة'],['people','عدد السياح'],['status','الحالة']],guides:[['name','اسم المرشد'],['phone','الهاتف'],['feeType','طريقة الأجر']],finance:[['label','البيان'],['kind','الحركة'],['amount','المبلغ'],['currency','العملة'],['date','التاريخ'],['related','مرتبط بـ']]};return `<table><thead><tr>${cols[key].map(c=>`<th>${c[1]}</th>`).join('')}<th>إجراءات</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols[key].map(c=>`<td>${esc(c[0]==='amount'?fmt(r[c[0]]):r[c[0]]||'—')}${c[0]==='amount'?' '+esc(r.currency||''):''}</td>`).join('')}<td class="actions"><button class="btn small" data-edit="${r.id}">تعديل</button><button class="btn small danger" data-delete="${r.id}">حذف</button></td></tr>`).join('')}</tbody></table>`}
-function reports(){let total=db.finance.reduce((a,x)=>a+Number(x.amount||0),0);return `<div class="page-head"><div><h1>التقارير</h1><p>ملخص السجلات والحركات التي أدخلتها بنفسك.</p></div><button class="btn" id="exportBtn">تصدير نسخة JSON</button></div><div class="stats">${stat('السياح',db.tourists.length,'♙')}${stat('المراكب',db.boats.length,'▱')}${stat('الرحلات',db.trips.length,'◷')}${stat('الحركات المالية',db.finance.length,'¤')}</div><div class="panel"><h3>إجمالي قيمة الحركات المسجلة</h3><div class="num" style="font-size:27px;margin-top:14px">${fmt(total)}</div><p class="muted" style="font-size:12px">الإجمالي لا يجمع العملات المختلفة محاسبيًا؛ راجع كل عملة بشكل مستقل.</p></div>`}
-function bindPage(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));let add=document.getElementById('addBtn');if(add)add.onclick=()=>openForm(page);document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm(page,b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>del(page,b.dataset.delete));let search=document.getElementById('search');if(search)search.oninput=()=>{let q=search.value.toLowerCase(),rows=db[page].filter(r=>Object.values(r).join(' ').toLowerCase().includes(q));document.getElementById('tableArea').innerHTML=rows.length?buildTable(page,rows):'<div class="empty">لا توجد نتائج مطابقة.</div>';bindPage()};let ex=document.getElementById('exportBtn');if(ex)ex.onclick=exportData}
+function displayDate(date){if(!date)return 'بدون تاريخ';let d=new Date(date+'T00:00:00');return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}
+function filesPage(){
+ const dates=[...new Set(db.daily.map(x=>x.sheetDate).filter(Boolean))].sort();
+ if(!window.filesSheetDate)window.filesSheetDate=localStorage.getItem('nbm_files_sheet_date')||'all';
+ if(window.filesSheetDate!=='all'&&!dates.includes(window.filesSheetDate))window.filesSheetDate=dates.at(-1)||'all';
+ const selected=window.filesSheetDate;
+ const tabs=[`<button class="excel-date-tab ${selected==='all'?'active':''}" data-files-date="all">كل الأيام <span class="tab-count">${db.files.length}</span></button>`,...dates.map(date=>{let n=db.daily.filter(x=>x.sheetDate===date).length;return `<button class="excel-date-tab ${selected===date?'active':''}" data-files-date="${date}">${displayDate(date)} <span class="tab-count">${n}</span></button>`})].join('');
+ let records=[];
+ if(selected==='all') records=db.files.map(f=>({f,d:null}));
+ else records=db.daily.filter(d=>d.sheetDate===selected).map(d=>({f:db.files.find(f=>f.id===d.fileId)||{},d}));
+ return `<div class="page-head"><div><h1>الملفات السياحية</h1><p>اختر تاريخًا مثل تبويبات Excel لعرض ملفات التشغيل الخاصة بهذا اليوم.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn danger" id="clearImportedBtn">مسح جميع الملفات المستوردة</button><button class="btn danger" id="clearManualBtn">مسح جميع الملفات اليدوية</button><button class="btn" id="importExcelBtn">⇧ استيراد Excel</button><button class="btn primary" id="addBtn">＋ إضافة ملف سياحي</button></div></div>
+ <div class="panel"><div class="excel-date-tabs">${tabs}</div><div class="toolbar"><input class="field search" id="search" placeholder="ابحث في السجلات..."><span class="muted" style="font-size:12px" id="filesCount">عدد السجلات: ${records.length}</span></div><div class="table-wrap" id="tableArea">${buildFilesDateTable(records)}</div></div>`;
+}
+function buildFilesDateTable(records){
+ const cols=[['code','رقم الملف'],['name','اسم العميل'],['count','العدد'],['services','الخدمات'],['language','اللغة'],['time','موعد'],['operation','بيان التشغيل'],['category','الفئة'],['company','الشركة'],['driver','سائق'],['guide','المرشد'],['representative','المندوب'],['accommodation','الإقامة'],['guideAccommodation','إقامة المرشد'],['sheetDate','تاريخ الشيت']];
+ if(!records.length)return '<div class="empty">لا توجد ملفات مسجلة في هذا اليوم.</div>';
+ return `<table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>إجراءات</th></tr></thead><tbody>${records.map(({f,d})=>{let v={...f,...(d?{services:d.services,category:d.category,operatingCategory:d.operatingCategory,time:d.time,operation:d.operation,company:d.company,driver:d.driver,guide:d.guide,representative:d.rep,accommodation:d.hotel,guideAccommodation:d.guideAccommodation||f.guideAccommodation,sheetDate:d.sheetDate}:{})};return `<tr>${cols.map(c=>`<td>${esc(v[c[0]]||'—')}</td>`).join('')}<td class="actions"><button class="btn small" data-edit="${f.id||''}">تعديل</button><button class="btn small danger" data-delete="${f.id||''}">حذف</button></td></tr>`}).join('')}</tbody></table>`;
+}
+function refreshFilesResults(){let q=(document.getElementById('search')?.value||'').toLowerCase(),selected=window.filesSheetDate||'all';let records=selected==='all'?db.files.map(f=>({f,d:null})):db.daily.filter(d=>d.sheetDate===selected).map(d=>({f:db.files.find(f=>f.id===d.fileId)||{},d}));if(q)records=records.filter(({f,d})=>Object.values({...f,...(d||{})}).join(' ').toLowerCase().includes(q));let area=document.getElementById('tableArea');if(area)area.innerHTML=buildFilesDateTable(records);let count=document.getElementById('filesCount');if(count)count.textContent='عدد السجلات: '+records.length;document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm('files',b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>del('files',b.dataset.delete));}
+function tablePage(key){let m=meta[key],rows=db[key]||[];return `<div class="page-head"><div><h1>${m.title}</h1><p>كل صف يحتوي على بيانات الملف والخدمات والتشغيل كما تظهر في شيت الإكسيل. يمكنك تعديل أو حذف أي سجل.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="importExcelBtn">⇧ استيراد Excel</button><button class="btn primary" id="addBtn">＋ إضافة ${m.singular}</button></div></div>
+<div class="panel"><div class="toolbar"><input class="field search" id="search" placeholder="ابحث في السجلات..."><span class="muted" style="font-size:12px">عدد السجلات: ${rows.length}</span></div><div class="table-wrap" id="tableArea">${rows.length?buildTable(key,rows):`<div class="empty"><div style="font-size:28px;margin-bottom:8px">⌁</div>لا توجد سجلات حتى الآن<br><span style="font-size:12px">ابدأ بإضافة أول ${m.singular} واملأ أعمدة شيت التشغيل.</span></div>`}</div></div>`}
+function buildTable(key,rows){let cols={files:[['code','رقم الملف'],['name','اسم العميل'],['count','العدد'],['services','الخدمات'],['language','اللغة'],['time','موعد'],['operation','بيان التشغيل'],['category','الفئة'],['company','الشركة'],['driver','سائق'],['guide','المرشد'],['representative','المندوب'],['accommodation','الإقامة'],['guideAccommodation','إقامة المرشد'],['sheetDate','تاريخ الشيت']],boats:[['name','اسم المركب'],['type','النوع'],['capacity','السعة'],['status','الحالة']],trips:[['name','الرحلة'],['date','التاريخ'],['boatName','المركب'],['tourist','العميل / المجموعة'],['people','عدد السياح'],['status','الحالة']],guides:[['name','اسم المرشد'],['phone','الهاتف'],['feeType','طريقة الأجر']],finance:[['label','البيان'],['kind','الحركة'],['amount','المبلغ'],['currency','العملة'],['date','التاريخ'],['related','مرتبط بـ']]};return `<table><thead><tr>${cols[key].map(c=>`<th>${c[1]}</th>`).join('')}<th>إجراءات</th></tr></thead><tbody>${rows.map(r=>`<tr>${cols[key].map(c=>`<td>${esc(c[0]==='amount'?fmt(r[c[0]]):r[c[0]]||'—')}${c[0]==='amount'?' '+esc(r.currency||''):''}</td>`).join('')}<td class="actions"><button class="btn small" data-edit="${r.id}">تعديل</button><button class="btn small danger" data-delete="${r.id}">حذف</button></td></tr>`).join('')}</tbody></table>`}
+function reports(){let total=db.finance.reduce((a,x)=>a+Number(x.amount||0),0);return `<div class="page-head"><div><h1>التقارير</h1><p>ملخص السجلات والحركات التي أدخلتها بنفسك.</p></div><button class="btn" id="exportBtn">تصدير نسخة JSON</button></div><div class="stats">${stat('الملفات السياحية',db.files.length,'▣')}${stat('المراكب',db.boats.length,'▱')}${stat('الرحلات',db.trips.length,'◷')}${stat('الحركات المالية',db.finance.length,'¤')}</div><div class="panel"><h3>إجمالي قيمة الحركات المسجلة</h3><div class="num" style="font-size:27px;margin-top:14px">${fmt(total)}</div><p class="muted" style="font-size:12px">الإجمالي لا يجمع العملات المختلفة محاسبيًا؛ راجع كل عملة بشكل مستقل.</p></div>`}
+
+function dailyPage(){
+ const selected=window.sheetDate||new Date().toISOString().slice(0,10);
+ const rows=db.daily.filter(x=>x.sheetDate===selected);
+ return `<div class="page-head"><div><h1>التشغيل اليومي</h1><p>تاريخ الشيت هو تاريخ التشغيل لهذا اليوم، وليس تاريخ الملف أو بداية الرحلة.</p></div><button class="btn primary" id="addDaily">＋ إضافة خدمة / تشغيل</button></div>
+ <div class="panel" style="margin-bottom:15px"><div class="toolbar"><div style="min-width:220px"><label class="muted" style="font-size:12px">تاريخ شيت التشغيل</label><input class="field" id="sheetDate" type="date" value="${selected}"></div><div class="notice" style="flex:1">يمكن ربط الملف نفسه بخدمات في أيام مختلفة. لو اتضح لاحقًا أن طريقة العمل مختلفة، نقدر نعدّلها.</div></div></div>
+ <div class="panel"><div class="panel-head"><h3>خدمات يوم ${selected}</h3><span class="muted">${rows.length} سجل</span></div>
+ ${rows.length?`<div class="table-wrap"><table><thead><tr><th>رقم الملف</th><th>اسم العميل</th><th>العدد</th><th>الخدمات</th><th>الفئة</th><th>فئة التشغيل</th><th>الموعد</th><th>بيان التشغيل</th><th>الشركة</th><th>السائق</th><th>المرشد</th><th>المندوب</th><th>الإقامة</th><th>إجراءات</th></tr></thead><tbody>${rows.map(r=>{let f=db.files.find(x=>x.id===r.fileId)||{};return `<tr><td>${esc(f.code||'—')}</td><td>${esc(f.name||'—')}</td><td>${esc(f.count||'—')}</td><td>${esc(r.services||'—')}</td><td>${esc(r.category||f.nationality||'—')}</td><td>${esc(r.operatingCategory||'—')}</td><td>${esc(r.time||'—')}</td><td>${esc(r.operation||'—')}</td><td>${esc(r.company||'—')}</td><td>${esc(r.driver||'—')}</td><td>${esc(r.guide||'—')}</td><td>${esc(r.rep||'—')}</td><td>${esc(r.hotel||f.accommodation||'—')}</td><td><button class="btn small" data-de="${r.id}">تعديل</button> <button class="btn small danger" data-dd="${r.id}">حذف</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty">لا توجد خدمات مسجلة لهذا اليوم.<br><span style="font-size:12px">أضف خدمة واربطها بملف سياحي.</span></div>`}</div>`;
+}
+function dailyForm(id=null){
+ const old=id?db.daily.find(x=>x.id===id):{};
+ const today=window.sheetDate||new Date().toISOString().slice(0,10);
+ document.getElementById('modalTitle').textContent=id?'تعديل خدمة تشغيل':'إضافة خدمة للتشغيل اليومي';
+ const opts=db.files.map(f=>`<option value="${f.id}" ${old.fileId===f.id?'selected':''}>${esc(f.code)} — ${esc(f.name)}</option>`).join('');
+ const fields=[['sheetDate','تاريخ شيت التشغيل','date',old.sheetDate||today],['fileId','الملف السياحي','select',old.fileId||''],['services','الخدمات','text',old.services||''],['category','الفئة / اللغة','text',old.category||''],['time','الموعد','text',old.time||''],['operation','بيان التشغيل','textarea',old.operation||''],['company','الشركة','text',old.company||''],['driver','السائق','text',old.driver||''],['guide','المرشد','text',old.guide||''],['rep','المندوب','text',old.rep||''],['hotel','الإقامة','text',old.hotel||''],['notes','ملاحظات','textarea',old.notes||'']];
+ document.getElementById('formFields').innerHTML=fields.map(([n,l,t,v])=>`<div class="form-item ${t==='textarea'?'full':''}"><label>${l}</label>${t==='select'?`<select class="field" name="${n}" required><option value="">اختر ملفًا</option>${opts}</select>`:t==='textarea'?`<textarea class="field" name="${n}" rows="2">${esc(v)}</textarea>`:`<input class="field" name="${n}" type="${t}" value="${esc(v)}" ${n==='sheetDate'?'required':''}>`}</div>`).join('');
+ document.getElementById('modalBack').classList.add('show');
+ document.getElementById('recordForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());if(id){const i=db.daily.findIndex(x=>x.id===id);db.daily[i]={...db.daily[i],...d}}else db.daily.push({id:crypto.randomUUID(),...d});window.sheetDate=d.sheetDate;closeModal();save();toast('تم حفظ خدمة التشغيل')};
+}
+
+function isImportedFile(f){return String(f?.notes||'').startsWith('مستورد من Excel')}
+function isImportedDaily(d){return String(d?.notes||'').startsWith('استيراد من ')}
+function clearFilesByOrigin(origin){
+ const selected=window.filesSheetDate||'all';
+ const scopeText=selected==='all'?'كل الأيام':`يوم ${displayDate(selected)}`;
+ const label=origin==='imported'?'المستوردة':'اليدوية';
+ if(!confirm(`تأكيد مسح جميع الملفات ${label} من ${scopeText}؟\nلن يتم المساس بنوع الملفات الآخر.`))return;
+ const beforeFiles=db.files.length,beforeDaily=db.daily.length;
+ if(origin==='imported'){
+   db.daily=db.daily.filter(d=>!(isImportedDaily(d)&&(selected==='all'||d.sheetDate===selected)));
+   const linked=new Set(db.daily.map(d=>d.fileId));
+   db.files=db.files.filter(f=>!(isImportedFile(f)&&!linked.has(f.id)));
+ }else{
+   db.daily=db.daily.filter(d=>isImportedDaily(d)||(selected!=='all'&&d.sheetDate!==selected));
+   db.files=db.files.filter(f=>isImportedFile(f)||(selected!=='all'&&f.sheetDate!==selected));
+ }
+ const removedFiles=beforeFiles-db.files.length,removedDaily=beforeDaily-db.daily.length;
+ localStorage.setItem(DBKEY,JSON.stringify(db));render();
+ toast(`تم المسح: ${removedFiles} ملف و${removedDaily} سجل تشغيل (${scopeText})`);
+}
+function bindPage(){document.querySelectorAll('[data-files-date]').forEach(b=>b.onclick=()=>{window.filesSheetDate=b.dataset.filesDate;localStorage.setItem('nbm_files_sheet_date',window.filesSheetDate);render()});if(page==='files'){let fs=document.getElementById('search');if(fs)fs.oninput=refreshFilesResults;refreshFilesResults()}let clearImported=document.getElementById('clearImportedBtn');if(clearImported)clearImported.onclick=()=>clearFilesByOrigin('imported');let clearManual=document.getElementById('clearManualBtn');if(clearManual)clearManual.onclick=()=>clearFilesByOrigin('manual');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));let imp=document.getElementById('importExcelBtn');if(imp)imp.onclick=()=>document.getElementById('excelInput').click();let add=document.getElementById('addBtn');if(add)add.onclick=()=>openForm(page);document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm(page,b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>del(page,b.dataset.delete));let search=document.getElementById('search');if(search&&page!=='files')search.oninput=()=>{let q=search.value.toLowerCase(),rows=db[page].filter(r=>Object.values(r).join(' ').toLowerCase().includes(q));document.getElementById('tableArea').innerHTML=rows.length?buildTable(page,rows):'<div class="empty">لا توجد نتائج مطابقة.</div>';bindPage()};let ex=document.getElementById('exportBtn');if(ex)ex.onclick=exportData;
+ let ad=document.getElementById('addDaily');if(ad)ad.onclick=()=>{if(!db.files.length){toast('أضف ملفًا سياحيًا أولًا');go('files')}else dailyForm()};
+ let sd=document.getElementById('sheetDate');if(sd)sd.onchange=()=>{window.sheetDate=sd.value;render()};
+ document.querySelectorAll('[data-de]').forEach(b=>b.onclick=()=>dailyForm(b.dataset.de));
+ document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{if(confirm('حذف خدمة التشغيل؟')){db.daily=db.daily.filter(x=>x.id!==b.dataset.dd);save()}});
+}
+// Excel import: each non-empty row in a dated worksheet becomes a daily service.
+function normHead(v){return String(v??'').trim().toLowerCase().replace(/[\sـ\-_/\\]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه')}
+function excelDate(v){
+ if(v instanceof Date && !isNaN(v)) return `${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(v.getDate()).padStart(2,'0')}`;
+ if(typeof v==='number' && window.XLSX && XLSX.SSF){let d=XLSX.SSF.parse_date_code(v);if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}
+ let t=String(v??'').trim();let m=t.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ m=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ return '';
+}
+function sheetDateFrom(ws,name){
+ const range=XLSX.utils.decode_range(ws['!ref']||'A1:A1');
+ for(let r=range.s.r;r<=Math.min(range.e.r,range.s.r+4);r++)for(let c=range.s.c;c<=range.e.c;c++){
+  let cell=ws[XLSX.utils.encode_cell({r,c})];if(!cell)continue;
+  let isDate=cell.t==='d'||(typeof cell.v==='number'&&/d|m|y/i.test(String(cell.z||'')));
+  if(isDate){let d=excelDate(cell.v);if(d)return d;}
+  if(typeof cell.v==='string'){let d=excelDate(cell.v);if(d)return d;}
+ }
+ let m=String(name).match(/(\d{1,2})[-_](\d{1,2})(?:[-_](\d{2,4}))?/);
+ if(m){let year=m[3]?(m[3].length===2?'20'+m[3]:m[3]):String(new Date().getFullYear());return `${year}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;}
+ return '';
+}
+function findHeader(rows){
+ for(let i=0;i<Math.min(rows.length,25);i++){
+  let vals=rows[i].map(normHead);let hasCode=vals.some(x=>x.includes('رقمالملف')||x==='كودالملف'||x==='رقمالملف');
+  let hasName=vals.some(x=>x.includes('اسمالعميل')||x==='العميل');
+  if(hasCode&&hasName)return i;
+ }
+ return -1;
+}
+function mapColumns(header){
+ let map={};
+ header.forEach((v,i)=>{let h=normHead(v);if(!h)return;
+  if(h.includes('رقمالملف')||h==='كودالملف')map.code=i;
+  else if(h.includes('اسمالعميل')||h==='العميل')map.name=i;
+  else if(h==='العدد'||h==='عدد')map.count=i;
+  else if(h.includes('الخدمات')||h==='الخدمه'||h==='الخدمة')map.services=i;
+  else if(h==='الفئه'||h==='الفئة')map.category=i;
+  else if(h==='موعد'||h==='الموعد'||h==='التوقيت')map.time=i;
+  else if(h.includes('بيانالتشغيل'))map.operation=i;
+  else if(h==='الشركه'||h==='الشركة')map.company=i;
+  else if(h==='سائق'||h==='السائق')map.driver=i;
+  else if(h==='المرشد')map.guide=i;
+  else if(h==='المندوب')map.representative=i;
+  else if(h==='الاقامه'||h==='الإقامة')map.accommodation=i;
+  else if(h.includes('اقامهالمرشد'))map.guideAccommodation=i;
+  else if(h==='اللغه'||h==='لغه'||h.includes('لغهالملف'))map.language=i;
+ });return map;
+}
+function cell(row,map,key){return map[key]===undefined?'':String(row[map[key]]??'').trim()}
+function parseWorkbook(wb){let result=[],warnings=[],sheetCount=0;
+ wb.SheetNames.forEach(name=>{let ws=wb.Sheets[name],rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});if(!rows.length)return;
+  let hi=findHeader(rows);if(hi<0){warnings.push(`لم أتعرف على صف العناوين في الشيت: ${name}`);return;}
+  let map=mapColumns(rows[hi]);if(map.code===undefined||map.name===undefined){warnings.push(`الشيت ${name}: ينقصه رقم الملف أو اسم العميل`);return;}
+  sheetCount++;let date=sheetDateFrom(ws,name);
+  for(let ri=hi+1;ri<rows.length;ri++){
+   let row=rows[ri],code=cell(row,map,'code'),client=cell(row,map,'name');
+   if(!code||!client)continue;
+   // Ignore repeated header rows and section separators.
+   if(normHead(code).includes('رقمالملف')||client.length>120)continue;
+   let rec={sheetName:name,rowNumber:ri+1,sheetDate:date,code,name:client,count:cell(row,map,'count'),services:cell(row,map,'services'),category:cell(row,map,'category'),operatingCategory:cell(row,map,'operatingCategory'),time:cell(row,map,'time'),operation:cell(row,map,'operation'),company:cell(row,map,'company'),driver:cell(row,map,'driver'),guide:cell(row,map,'guide'),representative:cell(row,map,'representative'),accommodation:cell(row,map,'accommodation'),guideAccommodation:cell(row,map,'guideAccommodation'),language:cell(row,map,'language')};
+   result.push(rec);
+  }
+ });return {rows:result,warnings,sheetCount};
+}
+function showImportPreview(parsed,fileName){pendingImport=parsed.rows;let preview=document.getElementById('importPreview');
+ if(!parsed.rows.length){preview.innerHTML=`<div class="panel import-preview"><b>تعذر العثور على صفوف قابلة للاستيراد.</b><p class="muted">تأكد أن الشيت يحتوي على عناوين مثل «رقم الملف» و«اسم العميل» في نفس الصف.</p>${parsed.warnings.map(x=>`<p>${esc(x)}</p>`).join('')}<button class="btn" id="closeImport">إغلاق</button></div>`;document.getElementById('closeImport').onclick=()=>preview.innerHTML='';return;}
+ let noDate=parsed.rows.filter(x=>!x.sheetDate).length;
+ preview.innerHTML=`<div class="panel import-preview"><div class="panel-head"><div><h3>معاينة استيراد Excel</h3><div class="muted" style="font-size:12px">${esc(fileName)} — ${parsed.sheetCount} شيت — ${parsed.rows.length} صف</div></div><button class="btn" id="closeImport">إلغاء</button></div>
+ <div class="notice">راجع البيانات قبل الحفظ. كل صف سيتم ربطه بملف سياحي حسب رقم الملف، وتسجيله أيضًا كخدمة في التشغيل اليومي. لن يتم استيراد أي مبلغ مالي تلقائيًا لأن الأعمدة الظاهرة لا تحتوي على مبلغ واضح.</div>
+ ${noDate?`<div style="margin-top:12px;max-width:260px"><label class="muted">تاريخ افتراضي للصفوف التي لم يُعرف تاريخها</label><input class="field" id="fallbackImportDate" type="date"></div>`:''}
+ ${parsed.warnings.length?`<div class="notice" style="margin-top:10px">${parsed.warnings.map(x=>esc(x)).join('<br>')}</div>`:''}
+ <div class="table-wrap" style="margin-top:12px;max-height:340px"><table><thead><tr><th>الشيت</th><th>تاريخ التشغيل</th><th>رقم الملف</th><th>اسم العميل</th><th>العدد</th><th>الخدمات</th><th>اللغة</th><th>موعد</th><th>بيان التشغيل</th><th>الفئة</th><th>الشركة</th><th>سائق</th><th>المرشد</th><th>المندوب</th><th>الإقامة</th><th>إقامة المرشد</th></tr></thead><tbody>${parsed.rows.slice(0,150).map(r=>`<tr><td>${esc(r.sheetName)}</td><td>${esc(r.sheetDate||'غير محدد')}</td><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${esc(r.count)}</td><td>${esc(r.services)}</td><td>${esc(r.language)}</td><td>${esc(r.time)}</td><td>${esc(r.operation)}</td><td>${esc(r.category)}</td><td>${esc(r.company)}</td><td>${esc(r.driver)}</td><td>${esc(r.guide)}</td><td>${esc(r.representative)}</td><td>${esc(r.accommodation)}</td><td>${esc(r.guideAccommodation)}</td></tr>`).join('')}</tbody></table></div>
+ ${parsed.rows.length>150?`<p class="muted">يتم عرض أول 150 صفًا للمعاينة، وسيتم فحص باقي الصفوف عند الاستيراد.</p>`:''}
+ <div class="preview-actions"><button class="btn primary" id="confirmImport">استيراد ${parsed.rows.length} صف</button><button class="btn" id="closeImport2">إلغاء</button></div></div>`;
+ const close=()=>{preview.innerHTML='';pendingImport=null};document.getElementById('closeImport').onclick=close;document.getElementById('closeImport2').onclick=close;
+ document.getElementById('confirmImport').onclick=()=>{let fallback=document.getElementById('fallbackImportDate')?.value||'';let filesAdded=0,servicesAdded=0,dupes=0;
+  pendingImport.forEach(r=>{let date=r.sheetDate||fallback;let f=db.files.find(x=>String(x.code).trim()===String(r.code).trim());
+   if(!f){f={id:crypto.randomUUID(),code:r.code,name:r.name,language:r.language||'',count:r.count||'',services:r.services||'',category:r.category||'',time:r.time||'',operation:r.operation||'',company:r.company||'',driver:r.driver||'',guide:r.guide||'',representative:r.representative||'',accommodation:r.accommodation||'',guideAccommodation:r.guideAccommodation||'',sheetDate:date,members:'',notes:`مستورد من Excel — ${r.sheetName}`};db.files.push(f);filesAdded++;}
+   else { // Fill only blank master fields; never overwrite data already entered by the user.
+    ['name','language','count','services','category','time','operation','company','driver','guide','representative','accommodation','guideAccommodation'].forEach(k=>{if(!f[k]&&r[k])f[k]=r[k]});
+   }
+   if(!date){dupes++;return;}
+   let sourceNote=`استيراد من ${r.sheetName} — صف ${r.rowNumber}`;let prior=db.daily.find(d=>d.fileId===f.id&&d.notes===sourceNote);
+   if(prior){prior.sheetDate=date;dupes++;return;}
+   let exists=db.daily.some(d=>d.fileId===f.id&&d.sheetDate===date&&String(d.services||'')===r.services&&String(d.time||'')===r.time&&String(d.operation||'')===r.operation);
+   if(exists){dupes++;return;}
+   db.daily.push({id:crypto.randomUUID(),fileId:f.id,sheetDate:date,services:r.services,category:r.category,operatingCategory:r.operatingCategory,time:r.time,operation:r.operation,company:r.company,driver:r.driver,guide:r.guide,rep:r.representative,hotel:r.accommodation,guideAccommodation:r.guideAccommodation,notes:sourceNote});servicesAdded++;
+  });
+  localStorage.setItem(DBKEY,JSON.stringify(db));close();render();toast(`تم الاستيراد: ${filesAdded} ملف جديد و${servicesAdded} خدمة — تم تخطي ${dupes} صف مكرر أو بلا تاريخ`);
+ };
+}
+document.getElementById('excelInput').addEventListener('change',async e=>{let file=e.target.files?.[0];if(!file)return;if(!window.XLSX){toast('مكتبة Excel لم تُحمّل. تأكد من اتصال الإنترنت ثم أعد المحاولة.');e.target.value='';return;}try{let data=await file.arrayBuffer();let wb=XLSX.read(data,{type:'array',cellDates:true});let parsed=parseWorkbook(wb);showImportPreview(parsed,file.name)}catch(err){console.error(err);toast('تعذر قراءة ملف Excel. تأكد من سلامة الملف.')}finally{e.target.value=''}});
+
 function go(p){page=p;render()}
 function openForm(key,id=null){editing=id;let row=id?db[key].find(x=>x.id===id):{};document.getElementById('modalTitle').textContent=(id?'تعديل ':'إضافة ')+meta[key].singular;let fields=document.getElementById('formFields');fields.innerHTML=meta[key].fields.map(([name,label,type,extra])=>{let val=row[name]??'';if(type==='textarea')return `<div class="form-item full"><label>${label}</label><textarea class="field" name="${name}" rows="2">${esc(val)}</textarea></div>`;if(type==='select')return `<div class="form-item"><label>${label}</label><select class="field" name="${name}">${extra.map(x=>`<option ${val===x?'selected':''}>${x}</option>`).join('')}</select></div>`;if(type==='boat')return `<div class="form-item"><label>${label}</label><select class="field" name="${name}"><option value="">بدون تحديد</option>${db.boats.map(b=>`<option value="${b.id}" ${val===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`;return `<div class="form-item ${name==='notes'?'full':''}"><label>${label}</label><input class="field" name="${name}" type="${type}" value="${esc(val)}" ${extra===true?'required':''} ${type==='number'?'min="0" step="any"':''}></div>`}).join('');document.getElementById('modalBack').classList.add('show');document.getElementById('recordForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(key==='trips'&&data.boatId){data.boatName=db.boats.find(b=>b.id===data.boatId)?.name||''}if(key==='finance')data.amount=Number(data.amount);if(id){let i=db[key].findIndex(x=>x.id===id);db[key][i]={...db[key][i],...data}}else db[key].push({id:crypto.randomUUID(),...data});closeModal();toast('تم حفظ السجل');save()}}
 function del(key,id){let row=db[key].find(x=>x.id===id);if(!row)return;if(!confirm('هل أنت متأكد من حذف هذا السجل؟ لا يمكن التراجع عن الحذف.'))return;db[key]=db[key].filter(x=>x.id!==id);save();toast('تم حذف السجل')}
@@ -83,6 +268,13 @@ function closeModal(){document.getElementById('modalBack').classList.remove('sho
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nile-business-backup.json';a.click();URL.revokeObjectURL(a.href);toast('تم تجهيز ملف النسخة الاحتياطية')}
 document.getElementById('nav').onclick=e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)};
+// Sidebar can be collapsed to give the working area more room.
+const appShell=document.querySelector('.app');
+const sidebarToggle=document.getElementById('sidebarToggle');
+let sidebarCollapsed=localStorage.getItem('nbm_sidebar_collapsed')==='1';
+function applySidebarState(){appShell.classList.toggle('sidebar-collapsed',sidebarCollapsed);sidebarToggle.textContent=sidebarCollapsed?'☰':'‹';sidebarToggle.title=sidebarCollapsed?'فتح القائمة الجانبية':'إغلاق القائمة الجانبية';sidebarToggle.setAttribute('aria-label',sidebarToggle.title)}
+sidebarToggle.onclick=()=>{sidebarCollapsed=!sidebarCollapsed;localStorage.setItem('nbm_sidebar_collapsed',sidebarCollapsed?'1':'0');applySidebarState()};
+applySidebarState();
 document.getElementById('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('nbm_theme',theme);render()};
 document.getElementById('langBtn').onclick=()=>toast('الواجهة الإنجليزية قيد التجهيز في النسخة التالية');
 document.getElementById('cancelBtn').onclick=closeModal;document.getElementById('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};
